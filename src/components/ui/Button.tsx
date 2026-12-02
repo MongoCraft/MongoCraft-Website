@@ -11,7 +11,7 @@ export default function Button({
   ...rest
 }: ButtonProps) {
   return (
-    <button className={`button ${className ?? ""} ${size}`} {...rest}>
+    <button className={`button button--primary ${className ?? ""} ${size}`} {...rest}>
       {children}
     </button>
   );

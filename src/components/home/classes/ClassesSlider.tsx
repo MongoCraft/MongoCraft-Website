@@ -1,4 +1,4 @@
-import { clamp } from "@/utils/math";
+import { clamp } from "@/lib/math.ts";
 import { useCallback, useEffect, useRef, useState } from "preact/hooks";
 
 type GameClass = {

@@ -1,6 +1,15 @@
 ---
-import ShowcasePlayer from "./ShowcasePlayer";
+import VideoPlayer from "@/components/ui/VideoPlayer";
 import "./Showcase.sass";
+
+const playerLabels = {
+  play: "پخش",
+  pause: "توقف",
+  mute: "قطع صدا",
+  unmute: "روشن کردن صدا",
+  fullscreen: "تمام‌صفحه",
+  seek: "زمان ویدیو",
+};
 ---
 
 <section class="section showcase" aria-labelledby="showcase__header">
@@ -13,5 +22,15 @@ import "./Showcase.sass";
     </p>
   </header>
 
-  <ShowcasePlayer client:visible />
+  <VideoPlayer
+    client:visible
+    src="/showcase.mp4"
+    poster="/showcase-poster.jpg"
+    videoLabel="نمایش دنیای سرور مونگو کرفت"
+    startLabel="پخش تیزر"
+    labels={playerLabels}
+  >
+    <span class="showcase__overlay-eyebrow">MONGOCRAFT SHOWCASE</span>
+    <span class="showcase__overlay-title">سرور را از نزدیک ببین</span>
+  </VideoPlayer>
 </section>

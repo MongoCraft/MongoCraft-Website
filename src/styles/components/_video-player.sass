@@ -1,0 +1,177 @@
+@use '../abstracts' as *
+
+.video-player
+    --video-player-accent: #8b7bff
+    --video-player-overlay: linear-gradient(180deg, rgba(8, 7, 17, 0.15) 0%, rgba(8, 7, 17, 0.8) 100%)
+
+    position: relative
+    isolation: isolate
+    width: 100%
+    aspect-ratio: 16 / 9
+    border: 1px solid rgba(255, 255, 255, 0.14)
+    border-radius: torem(24)
+    background: #080711
+    overflow: hidden
+
+    &.is-started &__video
+        cursor: pointer
+
+    &__video
+        display: block
+        width: 100%
+        height: 100%
+        background: #080711
+        object-fit: cover
+
+    &__overlay
+        position: absolute
+        inset: 0
+        z-index: 2
+        display: grid
+        place-items: center
+        padding: torem(16)
+        background: var(--video-player-overlay)
+        transition: opacity 450ms ease, visibility 450ms ease
+
+        &.is-hidden
+            opacity: 0
+            visibility: hidden
+            pointer-events: none
+
+    &__overlay-button
+        display: flex
+        flex-direction: column
+        align-items: center
+        gap: torem(10)
+        max-width: 100%
+        padding: torem(28) torem(40)
+        border: 1px solid rgba(255, 255, 255, 0.18)
+        border-radius: torem(20)
+        background: rgba(10, 8, 22, 0.42)
+        backdrop-filter: blur(12px)
+        color: #fff
+        text-align: center
+        cursor: pointer
+        transition: transform 250ms ease, border-color 250ms ease, background-color 250ms ease
+
+        &:hover:not(:disabled)
+            transform: translateY(torem(-2))
+            border-color: var(--video-player-accent)
+            background: rgba(25, 18, 55, 0.62)
+
+        &:focus-visible
+            outline: 2px solid #fff
+            outline-offset: torem(4)
+
+        &:disabled
+            cursor: default
+
+    &__start-hint
+        display: inline-flex
+        align-items: center
+        gap: torem(6)
+        color: #e7e2ff
+        font-size: $font-size-small
+
+        svg
+            width: torem(14)
+            height: torem(14)
+
+    &__controls
+        position: absolute
+        inset-inline: 0
+        bottom: 0
+        z-index: 3
+        display: flex
+        align-items: center
+        gap: torem(10)
+        padding: torem(28) torem(18) torem(14)
+        background: linear-gradient(to top, rgba(5, 4, 10, 0.96), transparent)
+        opacity: 0
+        transform: translateY(torem(8))
+        pointer-events: none
+        transition: opacity 300ms ease, transform 300ms ease
+
+        .video-player.is-started &
+            opacity: 1
+            transform: none
+            pointer-events: auto
+
+    &__button
+        display: grid
+        flex: 0 0 auto
+        place-items: center
+        width: torem(36)
+        height: torem(36)
+        padding: 0
+        border: none
+        border-radius: 50%
+        background: transparent
+        color: #fff
+        cursor: pointer
+        transition: background-color 200ms ease, opacity 200ms ease
+
+        svg
+            width: torem(20)
+            height: torem(20)
+
+        &:hover:not(:disabled)
+            background: rgba(255, 255, 255, 0.12)
+
+        &:focus-visible
+            outline: 2px solid var(--video-player-accent)
+            outline-offset: 2px
+
+        &:disabled
+            opacity: 0.35
+            cursor: default
+
+    &__time
+        flex: 0 0 auto
+        color: #d8d4e8
+        font-size: $font-size-small
+        font-variant-numeric: tabular-nums
+        direction: ltr
+
+    &__seek
+        flex: 1 1 auto
+        min-width: torem(60)
+        height: torem(4)
+        margin: 0 torem(2)
+        padding: 0
+        border-radius: 999px
+        appearance: none
+        direction: ltr
+        background: linear-gradient(to right, var(--video-player-accent) 0%, var(--video-player-accent) var(--seek, 0%), rgba(255, 255, 255, 0.2) var(--seek, 0%), rgba(255, 255, 255, 0.2) 100%)
+        cursor: pointer
+
+        &::-webkit-slider-thumb
+            width: torem(12)
+            height: torem(12)
+            border: none
+            border-radius: 50%
+            appearance: none
+            background: #fff
+            box-shadow: 0 0 0 torem(4) rgba(139, 123, 255, 0.22)
+
+        &::-moz-range-thumb
+            width: torem(12)
+            height: torem(12)
+            border: none
+            border-radius: 50%
+            background: #fff
+            box-shadow: 0 0 0 torem(4) rgba(139, 123, 255, 0.22)
+
+        &:focus-visible
+            outline: 2px solid #fff
+            outline-offset: torem(4)
+
+        &:disabled
+            opacity: 0.5
+            cursor: default
+
+@media (prefers-reduced-motion: reduce)
+    .video-player__overlay,
+    .video-player__controls,
+    .video-player__overlay-button
+        transition: none
