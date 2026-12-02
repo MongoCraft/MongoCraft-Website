@@ -1,3 +1,4 @@
+import { clamp } from "@/utils/math";
 import { useCallback, useEffect, useRef, useState } from "preact/hooks";
 
 type GameClass = {
@@ -38,13 +39,10 @@ const classes: GameClass[] = [
     tagline: "مرگ خاموش از سایه‌ها",
     description:
       "سریع و بی‌صدا از پشت دشمن ظاهر می‌شود، ضربه‌ی نهایی را می‌زند و پیش از واکنش ناپدید می‌شود.",
-    color: "#3ddc97",
+    color: "#e8cb0d",
     number: "۰۳",
   },
 ];
-
-const clamp = (value: number, min: number, max: number) =>
-  Math.min(max, Math.max(min, value));
 
 export default function ClassesSlider() {
   const [index, setIndex] = useState(0);
@@ -67,45 +65,40 @@ export default function ClassesSlider() {
     const stage = stageRef.current;
     if (!stage) return;
 
-    // The slider takes over page scrolling only once the stage is near the
-    // top of the viewport, so the whole full-screen section stays visible.
+    const section = stage.closest<HTMLElement>(".classes") ?? stage;
+
+    // Take over scrolling once the section covers (almost) the whole screen.
+    // This lets the first class appear without any extra scrolling.
     const isActive = () => {
-      const rect = stage.getBoundingClientRect();
+      const rect = section.getBoundingClientRect();
       const viewport = window.innerHeight;
-      return rect.top <= viewport * 0.12 && rect.bottom >= viewport * 0.6;
+      return rect.top <= viewport * 0.06 && rect.bottom >= viewport * 0.85;
     };
 
     const atEdge = (direction: number) =>
       (direction > 0 && indexRef.current === lastIndex) ||
       (direction < 0 && indexRef.current === 0);
 
-    let wheelAccumulator = 0;
     let lockedUntil = 0;
+    let lastStepDirection = 0;
 
     const onWheel = (event: WheelEvent) => {
-      if (event.ctrlKey || !isActive()) {
-        wheelAccumulator = 0;
-        return;
-      }
+      if (event.ctrlKey || !isActive()) return;
 
       const direction = Math.sign(event.deltaY);
-      if (direction === 0 || atEdge(direction)) {
-        wheelAccumulator = 0;
-        return;
-      }
+      if (direction === 0 || atEdge(direction)) return;
 
+      // Keep the page frozen while the slider is active and move exactly one
+      // class per wheel notch, regardless of the device's delta size or unit.
       event.preventDefault();
 
       const now = performance.now();
-      if (now < lockedUntil) return;
+      // A quick change of direction should always respond immediately.
+      if (now < lockedUntil && direction === lastStepDirection) return;
 
-      if (Math.sign(wheelAccumulator) !== direction) wheelAccumulator = 0;
-      wheelAccumulator += event.deltaY;
-      if (Math.abs(wheelAccumulator) < 30) return;
-
-      wheelAccumulator = 0;
       if (goTo(indexRef.current + direction)) {
-        lockedUntil = now + 620;
+        lastStepDirection = direction;
+        lockedUntil = now + 160;
       }
     };
 
@@ -174,7 +167,10 @@ export default function ClassesSlider() {
                 }}
                 aria-hidden={!isActive}
               >
-                <article class="class-card" aria-labelledby={`class-${item.id}`}>
+                <article
+                  class="class-card"
+                  aria-labelledby={`class-${item.id}`}
+                >
                   <div class="class-card__art" aria-hidden="true">
                     <span class="class-card__number">{item.number}</span>
                   </div>
