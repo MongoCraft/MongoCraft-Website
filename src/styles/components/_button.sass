@@ -4,25 +4,44 @@
     padding: torem(16) torem(32)
     outline: none
     border: none
-    // border: solid 1px #000
     border-radius: 4px
-    transition: background-color 200ms ease-in-out
-    // box-shadow: 1px 1px 5px 0 rgba(0, 0, 0, 0.4)
+    font-size: $font-size-base
+    transition: all 200ms ease-in-out
     cursor: pointer
+    color: $color-text
+    box-shadow: 0 2px 1px 0 rgb(0 0 0 / 0.4)
 
-    &:hover
-        background-color: #fff
-
+    // size
     &--sm
         padding: torem(8) torem(16)
 
     &--lg
         padding: torem(32) torem(48)
 
+    // color
     &--primary
         background-color: $color-theme-1
+        color: white
+
+        &:hover
+            background-color: darken($color-theme-1, 5)
+            color: $color-text
+
+    &--outline
+        background-color: white
+        color: $color-text
+        outline: solid 1px $color-theme-1
+
+        &:hover
+            background-color: $color-theme-1
+            color: white
 
     &--secondary
         background-color: $color-theme-2
+        color: white
+
+        &:hover
+            background-color: darken($color-theme-2, 5)
+            color: $color-text
 
     &--accent
