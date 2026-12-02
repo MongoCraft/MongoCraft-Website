@@ -1,0 +1,17 @@
+---
+import ShowcasePlayer from "./ShowcasePlayer";
+import "./Showcase.sass";
+---
+
+<section class="section showcase" aria-labelledby="showcase__header">
+  <header class="showcase__intro">
+    <span class="showcase__eyebrow">SERVER SHOWCASE</span>
+    <h2 id="showcase__header" class="showcase__header">دنیای مونگو را تماشا کن</h2>
+    <p class="showcase__lead">
+      چند لحظه از سرور، مبارزه‌ها و دنیای مونگو کرفت را از نزدیک ببین. برای شروع،
+      عنوان نمایش را انتخاب کن.
+    </p>
+  </header>
+
+  <ShowcasePlayer client:visible />
+</section>

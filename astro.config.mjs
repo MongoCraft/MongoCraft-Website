@@ -13,7 +13,7 @@ export default defineConfig({
 
   adapter: cloudflare(),
 
-  integrations: [sitemap(), preact()],
+  integrations: [sitemap(), preact({ compat: true })],
   vite: {
     css: {
       preprocessorOptions: {
