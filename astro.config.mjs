@@ -3,6 +3,8 @@ import { defineConfig } from "astro/config";
 import cloudflare from "@astrojs/cloudflare";
 import sitemap from "@astrojs/sitemap";
 
+import preact from "@astrojs/preact";
+
 // https://astro.build/config
 export default defineConfig({
   site: "https://example.com",
@@ -11,7 +13,7 @@ export default defineConfig({
 
   adapter: cloudflare(),
 
-  integrations: [sitemap()],
+  integrations: [sitemap(), preact()],
   vite: {
     css: {
       preprocessorOptions: {

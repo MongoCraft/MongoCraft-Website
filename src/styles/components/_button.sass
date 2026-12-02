@@ -1,10 +1,29 @@
 @use '../abstracts' as *
 
 .button
-    padding: torem(8) torem(16)
+    padding: torem(16) torem(32)
+    outline: none
+    border: none
+    // border: solid 1px #000
+    border-radius: 4px
+    transition: background-color 200ms ease-in-out
+    background-color: #5caf21
+    // box-shadow: 1px 1px 5px 0 rgba(0, 0, 0, 0.4)
+    cursor: pointer
 
-    &__md
-        padding: torem(16) torem(32)
+    &:hover
+        background-color: #fff
 
-    &__lg
+    &--sm
+        padding: torem(8) torem(16)
+
+    &--lg
         padding: torem(32) torem(48)
+
+    &--primary
+
+    &--secondary
+
+    &--secondary
+
+    &--accent
