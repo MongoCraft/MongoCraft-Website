@@ -1,0 +1,89 @@
+@use 'abstracts' as *
+
+.shop-cta
+    position: relative
+    width: 100vw
+    margin-inline: calc(50% - 50vw)
+    padding: torem(72) torem(16)
+    background: #0a0912
+    color: #f4f1ff
+    overflow: hidden
+
+    &::before,
+    &::after
+        content: ''
+        position: absolute
+        width: torem(460)
+        height: torem(460)
+        border-radius: 50%
+        pointer-events: none
+
+    &::before
+        top: torem(-220)
+        inset-inline-end: torem(-80)
+        background: radial-gradient(circle, rgba(139, 123, 255, 0.32), transparent 65%)
+
+    &::after
+        bottom: torem(-240)
+        inset-inline-start: torem(-100)
+        background: radial-gradient(circle, rgba(92, 175, 33, 0.22), transparent 65%)
+
+    &__inner
+        position: relative
+        z-index: 1
+        display: flex
+        flex-direction: column
+        align-items: center
+        gap: torem(12)
+        max-width: torem(720)
+        text-align: center
+
+    &__eyebrow
+        color: #9f8dff
+        font-size: $font-size-small
+        letter-spacing: 0.32em
+        direction: ltr
+
+    &__header
+        text-align: center
+
+    &__lead
+        color: #b9b3cf
+        line-height: 1.9
+        text-align: center
+        text-wrap: balance
+
+    &__action.button
+        display: inline-flex
+        align-items: center
+        justify-content: center
+        gap: torem(10)
+        margin-top: torem(10)
+        background: #5caf21
+        color: #08130a
+        font-weight: 700
+        text-decoration: none
+        box-shadow: 0 torem(18) torem(45) rgba(92, 175, 33, 0.24)
+        transition: transform 200ms ease, background-color 200ms ease, color 200ms ease
+
+        .shop-cta__icon
+            flex: 0 0 auto
+            width: torem(20)
+            height: torem(20)
+
+        &:hover
+            background: #fff
+            color: #0a0912
+            transform: translateY(torem(-2))
+
+        &:focus-visible
+            outline: 2px solid #fff
+            outline-offset: torem(4)
+
+    &__note
+        color: #7f7a93
+        font-size: $font-size-small
+
+@include media-up($breakpoint-md)
+    .shop-cta
+        padding: torem(96) torem(24)

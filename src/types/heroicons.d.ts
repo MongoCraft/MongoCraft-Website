@@ -14,6 +14,7 @@ declare module "@heroicons/react/24/solid" {
   export const ArrowsPointingOutIcon: ComponentType<HeroIconProps>;
   export const PauseIcon: ComponentType<HeroIconProps>;
   export const PlayIcon: ComponentType<HeroIconProps>;
+  export const ShoppingBagIcon: ComponentType<HeroIconProps>;
   export const SpeakerWaveIcon: ComponentType<HeroIconProps>;
   export const SpeakerXMarkIcon: ComponentType<HeroIconProps>;
 }
