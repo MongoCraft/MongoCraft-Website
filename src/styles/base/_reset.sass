@@ -8,6 +8,19 @@ html
     padding: 0
     margin: 0
 
+*
+    @include custom-scrollbar($color-theme-1, $color-theme-1)
+
+::selection
+    color: white
+    text-shadow: none
+    background: $color-theme-1
+
+::-moz-selection
+    color: white
+    text-shadow: none
+    background: $color-theme-1
+
 body
     direction: rtl
     font-size: $font-size-base

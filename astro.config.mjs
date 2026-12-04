@@ -19,6 +19,7 @@ export default defineConfig({
       preprocessorOptions: {
         sass: {
           loadPaths: ["src/styles"],
+          additionalData: `@use "abstracts" as *;\n`
         },
       },
     },

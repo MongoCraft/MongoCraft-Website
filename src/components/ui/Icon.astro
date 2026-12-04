@@ -1,0 +1,8 @@
+---
+import {config, findIconDefinition, icon} from "@fortawesome/fontawesome-svg-core";
+const { name, style = 'solid' } = Astro.props;
+const def = findIconDefinition({ prefix: style === 'solid' ? 'fas' : 'fab', iconName: name });
+const svg = def ? icon(def) : null;
+config.autoAddCss = false;
+---
+{svg && <span set:html={svg.html} />}

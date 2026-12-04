@@ -1,47 +1,90 @@
+@use 'sass:color'
 @use '../abstracts' as *
 
 .button
-    padding: torem(16) torem(32)
-    outline: none
-    border: none
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    gap: torem(8)
+    padding: torem(12) torem(24)
+    border: 1px solid transparent
     border-radius: 4px
+    font-family: inherit
     font-size: $font-size-base
-    transition: all 200ms ease-in-out
+    font-weight: 600
+    line-height: 1.2
+    text-align: center
+    text-decoration: none
+    white-space: nowrap
     cursor: pointer
-    color: $color-text
-    box-shadow: 0 2px 1px 0 rgb(0 0 0 / 0.4)
+    user-select: none
+    transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out, box-shadow 200ms ease-in-out, transform 100ms ease-in-out
 
-    // size
+    &:focus-visible
+        outline: 2px solid $color-theme-1
+        outline-offset: 2px
+
+    &:active:not(:disabled):not([aria-disabled='true'])
+        transform: translateY(1px)
+
+    &:disabled,
+    &[aria-disabled='true']
+        cursor: not-allowed
+        opacity: 0.55
+        box-shadow: none
+        transform: none
+
+    // sizes
     &--sm
         padding: torem(8) torem(16)
+        font-size: $font-size-small
 
     &--lg
-        padding: torem(32) torem(48)
+        padding: torem(16) torem(32)
+        font-size: $font-size-h3
 
-    // color
+    &--full
+        width: 100%
+
+    // variants
     &--primary
         background-color: $color-theme-1
         color: white
+        box-shadow: 0 2px 6px rgb(0 0 0 / 0.18)
 
-        &:hover
-            background-color: darken($color-theme-1, 5)
-            color: $color-text
-
-    &--outline
-        background-color: white
-        color: $color-text
-        outline: solid 1px $color-theme-1
-
-        &:hover
-            background-color: $color-theme-1
+        &:hover:not(:disabled):not([aria-disabled='true'])
+            background-color: color.adjust($color-theme-1, $lightness: -6%)
             color: white
 
     &--secondary
         background-color: $color-theme-2
         color: white
+        box-shadow: 0 2px 6px rgb(0 0 0 / 0.18)
 
-        &:hover
-            background-color: darken($color-theme-2, 5)
-            color: $color-text
+        &:hover:not(:disabled):not([aria-disabled='true'])
+            background-color: color.adjust($color-theme-2, $lightness: -6%)
+            color: white
 
     &--accent
+        background-color: $color-accent
+        color: white
+        box-shadow: 0 2px 6px rgb(0 0 0 / 0.18)
+
+        &:hover:not(:disabled):not([aria-disabled='true'])
+            background-color: color.adjust($color-accent, $lightness: -6%)
+            color: white
+
+    &--outline
+        border-color: $color-theme-1
+        background-color: transparent
+        color: $color-theme-1
+
+        &:hover:not(:disabled):not([aria-disabled='true'])
+            background-color: $color-theme-1
+            color: white
+
+    @media (prefers-reduced-motion: reduce)
+        transition: none
+
+        &:active:not(:disabled):not([aria-disabled='true'])
+            transform: none

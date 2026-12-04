@@ -3,3 +3,21 @@
 @mixin media-up($breakpoint)
     @media only screen and (min-width: $breakpoint)
         @content
+
+@mixin custom-scrollbar($thumb: #c1c1c1, $track: #f1f1f1)
+    // Standard
+    scrollbar-width: thin
+    scrollbar-color: $thumb $track
+
+    // WebKit Fallback
+    @supports not (scrollbar-color: auto)
+    &::-webkit-scrollbar
+        width: 8px
+        height: 8px
+
+    &::-webkit-scrollbar-track
+        background: $track
+
+    &::-webkit-scrollbar-thumb
+        background-color: $thumb
+        border-radius: 4px

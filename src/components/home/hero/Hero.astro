@@ -1,29 +1,38 @@
 ---
 import Button from "@/components/ui/Button";
 import "./Hero.sass";
+import FontAwesomeIcon from "@/components/ui/FontAwesomeIcon.astro";
+import {faIdCard} from "@fortawesome/free-solid-svg-icons/faIdCard";
+import {faTelegram} from "@fortawesome/free-brands-svg-icons/faTelegram";
 ---
 
 <section class="section hero" aria-labelledby="hero__header">
-  <h1 id="hero__header" class="hero__header">
-    مونگو کرفت، سرور MMORPG ماینکرفت
-  </h1>
-  <p class="hero__description">
-    از بین کلاس های ما یکی رو انتخاب کن، به نبرد با ماب های مختلف برو وسایل جدید
-    به دست بیار، خودتو ارتقاء بده و داستان مونگو رو کامل کن. همین الان برای ثبت
-    نام در نسخه ی ازمایشی ثبت نام کن.
-  </p>
-  <div class="hero__cta">
-    <Button id="btn-register">
-      ثبت نام
-    </Button>
-    <Button variant="secondary">آموزشات</Button>
-    <Button variant="outline">کانال تلگرام</Button>
-  </div>
+    <h1 id="hero__header" class="hero__header">
+    <span class="hero__header-brand">
+      مونگو کرفت
+    </span>
+        ، سرور MMORPG ماینکرفت ایرانی
+    </h1>
+    <p class="hero__description">
+        از بین کلاس های ما یکی رو انتخاب کن، به نبرد با ماب های مختلف برو وسایل جدید
+        به دست بیار، خودتو ارتقاء بده و داستان مونگو رو کامل کن. همین الان برای ثبت
+        نام در نسخه ی ازمایشی ثبت نام کن.
+    </p>
+    <div class="hero__cta">
+        <Button id="btn-register">
+            <FontAwesomeIcon icon={faIdCard}/>
+            ثبت نام در نسخه آزمایشی
+        </Button>
+        <Button variant="outline" as="a" href="https://t.me/mongocraft">
+            <FontAwesomeIcon icon={faTelegram}/>
+            کانال تلگرام
+        </Button>
+    </div>
 </section>
 
 <script>
-  const registerBtn = document.getElementById("btn-register");
-  registerBtn?.addEventListener("click", (e) => {
-    alert("ok");
-  });
+    const registerBtn = document.getElementById("btn-register");
+    registerBtn?.addEventListener("click", (e) => {
+        alert("ok");
+    });
 </script>
