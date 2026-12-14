@@ -1,40 +1,48 @@
 ---
-import { faTelegram } from "@fortawesome/free-brands-svg-icons/faTelegram";
+import {faTelegram} from "@fortawesome/free-brands-svg-icons/faTelegram";
 import FontAwesomeIcon from "./FontAwesomeIcon.astro";
 import Logo from "./Logo.astro";
-import { faDiscord } from "@fortawesome/free-brands-svg-icons/faDiscord";
-import { faGithub } from "@fortawesome/free-brands-svg-icons/faGithub";
-import { faYoutube } from "@fortawesome/free-brands-svg-icons/faYoutube";
+import {faDiscord} from "@fortawesome/free-brands-svg-icons/faDiscord";
+import {faGithub} from "@fortawesome/free-brands-svg-icons/faGithub";
+import {faYoutube} from "@fortawesome/free-brands-svg-icons/faYoutube";
 ---
 
 <footer class="footer">
-  <Logo />
-  <nav class="footer__nav">
-    <ul>
-      <li>
-        <a href="/">خانه</a>
-      </li>
-      <li>
-        <a href="/">خانه</a>
-      </li>
-      <li>
-        <a href="/">خانه</a>
-      </li>
-      <li>
-        <a href="/">خانه</a>
-      </li>
-    </ul>
-  </nav>
+    <Logo/>
+    <nav class="footer__nav">
+        <ul>
+            <li>
+                <a href="/">خانه</a>
+            </li>
+            <li>
+                <a href="/">خانه</a>
+            </li>
+            <li>
+                <a href="/">خانه</a>
+            </li>
+            <li>
+                <a href="/">خانه</a>
+            </li>
+        </ul>
+    </nav>
 
-  <div class="footer__middle">
-    <div class="footer__socials">
-      <FontAwesomeIcon icon={faTelegram} />
-      <FontAwesomeIcon icon={faDiscord} />
-      <FontAwesomeIcon icon={faGithub} />
-      <FontAwesomeIcon icon={faYoutube} />
+    <div class="footer__middle">
+        <div class="footer__socials">
+            <a href="https://t.me/mongocraft">
+                <FontAwesomeIcon icon={faTelegram}/>
+            </a>
+            <a href="https://dsc.gg/mongo-craft">
+                <FontAwesomeIcon icon={faDiscord}/>
+            </a>
+            <a href="https://github.com/mongocraft">
+                <FontAwesomeIcon icon={faGithub}/>
+            </a>
+            <a href="https://youtube.com/channels/@Mongo_Craft">
+                <FontAwesomeIcon icon={faYoutube}/>
+            </a>
+        </div>
+        <span>مونگو کرفت، سرور ماینکرفتی ایرانی</span>
     </div>
-    <span>مونگو کرفت، سرور ماینکرفتی ایرانی</span>
-  </div>
 
-  <span class="footer__credit">طراحی با عشق و چای - 1405</span>
+    <span class="footer__credit">طراحی با ❤︎ و 🍵 - 1405</span>
 </footer>

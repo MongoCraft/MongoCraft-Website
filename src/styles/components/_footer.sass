@@ -35,6 +35,19 @@
         color: white
         font-size: torem(24)
 
+        a
+            display: inline-block
+            text-decoration: none
+            color: white
+            text-align: center
+            transition: color 200ms ease-in
+
+            &:visited
+                color: inherit
+
+            &:hover
+                color: color.adjust(white, $lightness: -20)
+
     &__credit
         align-self: center
         font-size: torem(16)
