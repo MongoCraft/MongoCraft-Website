@@ -32,7 +32,16 @@
         gap: torem(10)
 
         button
+            &:first-child, &:nth-child(2)
+                display: none
+                visibility: hidden
+
+        button
             @include media-up($breakpoint-md)
                 &:last-child
                     display: none
                     visibility: hidden
+
+                &:first-child, &:nth-child(2)
+                    display: block
+                    visibility: visible

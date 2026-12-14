@@ -1,0 +1,35 @@
+---
+import Logo from "../Logo.astro";
+import HeaderClient from "./HeaderClient"
+---
+
+<header class="header">
+  <div class="header-container">
+    <!-- logo -->
+    <Logo />
+
+    <!-- navigation -->
+    <nav class="header__navigation">
+      <ul>
+        <li>
+          <a href="/">خانه</a>
+        </li>
+        <li>
+          <a href="/">آموزشات</a>
+        </li>
+        <li>
+          <a href="/">فروشگاه</a>
+        </li>
+        <li>
+          <a href="/">قوانین</a>
+        </li>
+        <li>
+          <a href="/">درباره ما</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- actions -->
+    <HeaderClient client:visible/>
+  </div>
+</header>
