@@ -1,0 +1,39 @@
+@use 'abstracts' as *
+
+.changelog-page
+    gap: torem(32)
+    align-items: stretch
+    padding-block: torem(40) torem(64)
+
+    &__header
+        display: flex
+        flex-direction: column
+        align-items: center
+        gap: torem(12)
+        max-width: torem(720)
+        margin-inline: auto
+        text-align: center
+
+    &__title
+        font-weight: 800
+        text-wrap: balance
+
+    &__lead
+        color: $color-text
+        line-height: 1.9
+        text-wrap: balance
+
+    &__list
+        display: flex
+        flex-direction: column
+        gap: torem(16)
+        width: 100%
+        max-width: torem(860)
+        margin-inline: auto
+
+    @include media-up($breakpoint-md)
+        gap: torem(48)
+        padding-block: torem(64) torem(96)
+
+        &__list
+            gap: torem(20)

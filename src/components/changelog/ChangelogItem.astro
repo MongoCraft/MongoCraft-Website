@@ -1,0 +1,37 @@
+---
+import Badge from "@/components/ui/Badge.astro";
+import Button from "@/components/ui/Button";
+import { formatDate } from "@/lib/formatDate";
+import type { ChangelogEntry } from "@/data/changelogs";
+import "./ChangelogItem.sass";
+import {faCalendar} from "@fortawesome/free-solid-svg-icons/faCalendar";
+import FontAwesomeIcon from "@/components/ui/FontAwesomeIcon.astro";
+
+interface Props {
+  entry: ChangelogEntry;
+}
+
+const { entry } = Astro.props;
+---
+
+<article class="changelog-item">
+  <div class="changelog-item__meta">
+    <Badge text={entry.version} />
+    <FontAwesomeIcon class="changelog-item__date" icon={faCalendar}/>
+    <time class="changelog-item__date" datetime={entry.date}>
+      {formatDate(entry.date)}
+    </time>
+  </div>
+
+  <h2 class="changelog-item__header">{entry.title}</h2>
+  <p class="changelog-item__summary">{entry.summary}</p>
+
+  <Button
+    as="a"
+    href={`/changelog/${entry.slug}`}
+    variant="ghost"
+    class="changelog-item__more"
+  >
+    بیشتر بخوانید
+  </Button>
+</article>

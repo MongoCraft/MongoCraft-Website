@@ -1,0 +1,58 @@
+@use 'sass:color'
+.changelog-item
+    display: flex
+    flex-direction: column
+    align-items: flex-start
+    gap: torem(10)
+    padding: torem(20) torem(24)
+    border-inline-start: 4px solid $color-theme-1
+    border-radius: 8px
+    background-color: $color-bg-2
+    box-shadow: 1px 2px 2px 0 rgba(0, 0, 0, 0.2)
+    transition: border-color 200ms ease-in-out, box-shadow 200ms ease-in-out, transform 200ms ease-in-out
+
+    &:hover
+        border-color: color.adjust($color-theme-1, $blackness: 10%, $alpha: 0.42)
+
+    &__meta
+        display: flex
+        align-items: center
+        flex-wrap: wrap
+        gap: torem(10)
+
+    &__date
+        font-size: $font-size-small
+        color: $color-theme-2
+
+    &__header
+        font-size: $font-size-h2
+        font-weight: 800
+        line-height: 1.5
+        text-wrap: balance
+
+    &__summary
+        display: -webkit-box
+        -webkit-box-orient: vertical
+        -webkit-line-clamp: 3
+        line-clamp: 3
+        overflow: hidden
+        color: $color-text
+        line-height: 1.9
+
+    &__more
+        margin-top: torem(2)
+        text-decoration: none
+        align-self: flex-end
+
+    @include media-up($breakpoint-md)
+        gap: torem(12)
+        padding: torem(24) torem(32)
+
+        &__header
+            font-size: $font-size-h1 * 0.75
+
+    @media (prefers-reduced-motion: reduce)
+        transition: none
+
+        &:hover
+            transform: none

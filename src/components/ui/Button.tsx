@@ -1,6 +1,11 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from "preact";
 
-export type ButtonVariant = "primary" | "secondary" | "accent" | "outline";
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "accent"
+  | "outline"
+  | "ghost";
 export type ButtonSize = "default" | "sm" | "lg" | "rounded";
 
 type ButtonOwnProps = {

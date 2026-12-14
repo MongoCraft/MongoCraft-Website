@@ -5,6 +5,13 @@ import { faNewspaper } from "@fortawesome/free-solid-svg-icons/faNewspaper";
 import "./ChangeLogButton.sass";
 ---
 
-<Button class="changelog-btn" size="rounded">
+<Button
+  class="changelog-btn"
+  size="rounded"
+  as="a"
+  href="/changelog"
+  aria-label="تغییرات سرور"
+  title="تغییرات سرور"
+>
   <FontAwesomeIcon icon={faNewspaper} />
 </Button>

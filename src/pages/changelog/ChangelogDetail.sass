@@ -1,0 +1,76 @@
+@use 'abstracts' as *
+
+.changelog-detail
+    display: flex
+    flex-direction: column
+    gap: torem(28)
+    width: 100%
+    max-width: torem(820)
+    margin-inline: auto
+    margin-top: torem(40)
+    padding-block: torem(28) torem(64)
+
+    &__top
+        display: flex
+
+        .button
+            text-decoration: none
+
+    &__header
+        display: flex
+        flex-direction: column
+        gap: torem(12)
+
+    &__meta
+        display: flex
+        align-items: center
+        flex-wrap: wrap
+        gap: torem(10)
+
+    &__date
+        font-size: $font-size-small
+        color: $color-theme-2
+
+    &__title
+        font-weight: 800
+        line-height: 1.5
+        text-wrap: balance
+
+    &__lead
+        color: $color-text
+        line-height: 1.9
+
+    &__body
+        display: flex
+        flex-direction: column
+        gap: torem(24)
+        padding: torem(24) 0
+        border-radius: 8px
+
+    &__section
+        display: flex
+        flex-direction: column
+        gap: torem(10)
+
+    &__section-title
+        font-size: $font-size-h3
+        font-weight: 700
+        color: $color-theme-1
+
+    &__list
+        display: flex
+        flex-direction: column
+        gap: torem(8)
+        padding-inline-start: torem(20)
+        line-height: 1.9
+
+        li::marker
+            color: $color-theme-1
+
+    @include media-up($breakpoint-md)
+        gap: torem(36)
+        padding-block: torem(40) torem(96)
+
+        &__body
+            gap: torem(32)
+            padding: torem(32) 0

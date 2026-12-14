@@ -1,0 +1,60 @@
+---
+import Badge from "@/components/ui/Badge.astro";
+import Button from "@/components/ui/Button";
+import Layout from "@/layouts/Layout.astro";
+import { formatDate } from "@/lib/formatDate";
+import { getChangelog } from "@/data/changelogs";
+
+import "./ChangelogDetail.sass";
+import FontAwesomeIcon from "@/components/ui/FontAwesomeIcon.astro";
+import { faCalendar } from "@fortawesome/free-solid-svg-icons/faCalendar";
+
+const { slug } = Astro.params;
+const entry = slug ? getChangelog(slug) : undefined;
+
+if (!entry) {
+  return new Response("صفحه تغییرات پیدا نشد.", {
+    status: 404,
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}
+---
+
+<Layout>
+  <article class="changelog-detail" aria-labelledby="changelog-detail__title">
+    <div class="changelog-detail__top">
+      <Button as="a" href="/changelog" variant="ghost" size="sm">
+        بازگشت به همه تغییرات
+      </Button>
+    </div>
+
+    <header class="changelog-detail__header">
+      <div class="changelog-detail__meta">
+        <Badge text={entry.version} />
+        <FontAwesomeIcon class="changelog-detail__date" icon={faCalendar}/>
+        <time class="changelog-detail__date" datetime={entry.date}>
+          {formatDate(entry.date)}
+        </time>
+      </div>
+      <h1 id="changelog-detail__title" class="changelog-detail__title">
+        {entry.title}
+      </h1>
+      <p class="changelog-detail__lead">{entry.summary}</p>
+    </header>
+
+    <div class="changelog-detail__body">
+      {
+        entry.sections.map((section) => (
+          <section class="changelog-detail__section">
+            <h2 class="changelog-detail__section-title">{section.heading}</h2>
+            <ul class="changelog-detail__list">
+              {section.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </article>
+</Layout>

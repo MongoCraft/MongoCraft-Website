@@ -87,6 +87,13 @@
             background-color: $color-theme-1
             color: white
 
+    &--ghost
+        background-color: transparent
+        color: $color-theme-1
+
+        &:hover:not(:disabled):not([aria-disabled='true'])
+            color: color.adjust($color-theme-1, $lightness: -8%)
+
     @media (prefers-reduced-motion: reduce)
         transition: none
 

@@ -1,0 +1,27 @@
+---
+import Badge from "@/components/ui/Badge.astro";
+import ChangelogItem from "@/components/changelog/ChangelogItem.astro";
+import Layout from "@/layouts/Layout.astro";
+import { changelogs } from "@/data/changelogs";
+
+import "./Changelog.sass";
+---
+
+<Layout>
+  <section class="section changelog-page" aria-labelledby="changelog-page__title">
+    <header class="changelog-page__header">
+      <Badge text="CHANGELOG" />
+      <h1 id="changelog-page__title" class="changelog-page__title">
+        تغییرات سرور
+      </h1>
+      <p class="changelog-page__lead">
+        همه‌ی به‌روزرسانی‌های مونگو کرفت، از تعادل کلاس‌ها تا دونژن‌های تازه،
+        اینجا فهرست می‌شود. جدیدترین تغییرات همیشه بالاست.
+      </p>
+    </header>
+
+    <div class="changelog-page__list">
+      {changelogs.map((entry) => <ChangelogItem entry={entry} />)}
+    </div>
+  </section>
+</Layout>
