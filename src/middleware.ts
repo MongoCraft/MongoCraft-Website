@@ -45,7 +45,9 @@ const SKIPPED_PATHS = new Set([
 ]);
 
 function isSkipped(pathname: string) {
-  return pathname.startsWith("/_astro/") || SKIPPED_PATHS.has(pathname);
+  return pathname.startsWith("/_astro/") ||
+      pathname.startsWith("/_image") ||
+      SKIPPED_PATHS.has(pathname);
 }
 
 function normalizeAddress(address: string) {

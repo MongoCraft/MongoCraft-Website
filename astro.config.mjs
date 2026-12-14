@@ -12,7 +12,6 @@ export default defineConfig({
   trailingSlash: "never",
 
   adapter: cloudflare(),
-
   integrations: [sitemap(), preact({ compat: true })],
   vite: {
     css: {

@@ -2,16 +2,24 @@
 import Badge from "@/components/ui/Badge.astro";
 import "./Buildings.sass";
 import Button from "@/components/ui/Button";
+import buildingImage from "@/assets/hero-image.png"
+import heroImage from "@/assets/hero-image.png";
+import { Image } from "astro:assets";
 ---
 
 <section class="section buildings">
-  <img
+  <Image
     class="buildings__image"
-    src="/hero-image.png"
+    src={buildingImage}
     alt="تصویر مونگو کرفت"
-    width="1920"
-    height="1080"
+    width={heroImage.width}
+    height={heroImage.height}
+    quality={"high"}
+    decoding={"async"}
+    loading={"lazy"}
   />
+  <div class="buildings__overlay"></div>
+
   <Badge text="BUILDINGS" />
   <h2 class="buildings__header">سازه هایی اختصاصی</h2>
   <p class="buildings__lead">

@@ -6,18 +6,22 @@ import { faIdCard } from "@fortawesome/free-solid-svg-icons/faIdCard";
 import { faTelegram } from "@fortawesome/free-brands-svg-icons/faTelegram";
 import Badge from "@/components/ui/Badge.astro";
 import { Image } from "astro:assets";
+import heroImage from "@/assets/hero-image.png"
 ---
 
 <section class="section hero" aria-labelledby="hero__header">
   <Image
     class="hero__image"
-    src="/hero-image.png"
+    src={heroImage}
     alt="تصویر مونگو کرفت"
-    width="1920"
-    height="1080"
-    quality={"low"}
+    width={heroImage.width}
+    height={heroImage.height}
+    quality={"high"}
+    decoding={"async"}
     loading={"lazy"}
   />
+
+  <div class="hero__overlay"></div>
 
   <Badge text="MONGOCRAFT" />
   <h1 id="hero__header" class="hero__header">

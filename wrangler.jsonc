@@ -20,7 +20,7 @@
       "name": "PAGE_RATE_LIMITER",
       "namespace_id": "1002",
       "simple": {
-        "limit": 10,
+        "limit": 30,
         "period": 60
       }
     }
