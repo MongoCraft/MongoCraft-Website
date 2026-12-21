@@ -1,5 +1,5 @@
 import { useEffect } from "preact/hooks";
-import useBottomBar from "@/hooks/useBottomBar";
+import useBottomBar from "@/hooks/useBottomBar.ts";
 import "./BottomBar.sass";
 
 export default function BottomBar() {
@@ -13,13 +13,18 @@ export default function BottomBar() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") close();
     };
+    const onPathChange = () => {
+      close();
+    }
 
     document.body.style.overflow = "hidden";
     document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("popstate", onPathChange);      // back/forward
 
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("popstate", onPathChange);
     };
   }, [isOpen, close]);
 

@@ -5,11 +5,21 @@ import {faGripLines} from "@fortawesome/free-solid-svg-icons/faGripLines";
 import FontAwesomePreact from "../FontAwesomePreact.tsx";
 import useBottomBar from "@/hooks/useBottomBar";
 
+function HeaderMobile() {
+    return <nav className={"header-mobile"}>
+        <ul>
+            <li>
+                <a href={"/"} className={"header-mobile__nav-card"}>خانه</a>
+            </li>
+        </ul>
+    </nav>
+}
+
 export default function HeaderClient() {
-    const { isOpen, open } = useBottomBar();
+    const {isOpen, open} = useBottomBar();
 
     const onMenuClick = () => {
-        open(<p>Hello World</p>);
+        open(<HeaderMobile/>);
     }
 
     return (

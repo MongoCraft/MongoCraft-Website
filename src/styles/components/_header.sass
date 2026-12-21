@@ -1,47 +1,66 @@
 @use '../abstracts' as *
 
 .header
-    width: 100%
-    position: fixed
-    margin-inline: auto
-    padding: torem(8) torem(32)
-    background-color: $color-theme-1
-    border-bottom-left-radius: 4px
-    border-bottom-right-radius: 4px
-    box-shadow: 1px 2px 2px 0 rgba(0, 0, 0, 0.2)
-    z-index: 10
+  width: 100%
+  position: fixed
+  margin-inline: auto
+  padding: torem(8) torem(32)
+  background-color: $color-theme-1
+  border-bottom-left-radius: 4px
+  border-bottom-right-radius: 4px
+  box-shadow: 1px 2px 2px 0 rgba(0, 0, 0, 0.2)
+  z-index: 10
 
-    &__navigation
+  &__navigation
+    display: none
+
+    ul
+      list-style: none
+      display: flex
+      gap: torem(50)
+
+    a
+      text-decoration: none
+
+      &:visited
+        color: white
+
+    @include media-up($breakpoint-md)
+      display: block
+
+  &__actions
+    display: flex
+    align-items: center
+    gap: torem(10)
+
+    button
+      &:first-child, &:nth-child(2)
         display: none
+        visibility: hidden
 
-        ul
-            list-style: none
-            display: flex
-            gap: torem(50)
-        a
-            text-decoration: none
-            &:visited
-                color: white
+    button
+      @include media-up($breakpoint-md)
+        &:last-child
+          display: none
+          visibility: hidden
 
-        @include media-up($breakpoint-md)
-            display: block
+        &:first-child, &:nth-child(2)
+          display: block
+          visibility: visible
 
-    &__actions
-        display: flex
-        align-items: center
-        gap: torem(10)
+.header-mobile
+  ul
+    list-style: none
+    display: flex
+    gap: torem(10)
+    flex-direction: column
 
-        button
-            &:first-child, &:nth-child(2)
-                display: none
-                visibility: hidden
+  &__nav-card
+    display: block
+    padding: torem(4) torem(8)
+    border-radius: 8px
+    background-color: $color-theme-1
+    text-decoration: none
 
-        button
-            @include media-up($breakpoint-md)
-                &:last-child
-                    display: none
-                    visibility: hidden
-
-                &:first-child, &:nth-child(2)
-                    display: block
-                    visibility: visible
+    &:visited
+      color: white
