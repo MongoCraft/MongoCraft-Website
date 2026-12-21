@@ -4,6 +4,7 @@ import "../styles/global.sass";
 import ChangeLogButton from "@/components/home/changelog-btn/ChangeLogButton.astro";
 import Footer from "@/components/ui/Footer.astro";
 import BottomBar from "@/components/ui/bottombar/BottomBar.tsx";
+import Popup from "@/components/ui/popup/Popup.tsx";
 ---
 
 <!doctype html>
@@ -20,6 +21,7 @@ import BottomBar from "@/components/ui/bottombar/BottomBar.tsx";
   <body>
     <Header />
     <BottomBar client:load />
+    <Popup client:load />
     <main class="main-container">
       <slot />
     </main>

@@ -19,12 +19,12 @@ export default function BottomBar() {
 
     document.body.style.overflow = "hidden";
     document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("popstate", onPathChange);      // back/forward
+    window.addEventListener("popstate", onPathChange);      // back/forward
 
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("popstate", onPathChange);
+      window.removeEventListener("popstate", onPathChange);
     };
   }, [isOpen, close]);
 

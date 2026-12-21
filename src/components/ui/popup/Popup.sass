@@ -1,0 +1,63 @@
+.popup
+    position: fixed
+    inset: 0
+    z-index: 30
+    display: flex
+    align-items: center
+    justify-content: center
+    padding: torem(16)
+    visibility: hidden
+    pointer-events: none
+    transition: visibility 0s linear 250ms
+
+    &.is-open
+        visibility: visible
+        pointer-events: auto
+        transition-delay: 0s
+
+        .popup__backdrop
+            opacity: 1
+
+        .popup__panel
+            opacity: 1
+            transform: translateY(0) scale(1)
+
+    &__backdrop
+        position: absolute
+        inset: 0
+        background-color: rgba(0, 0, 0, 0.45)
+        opacity: 0
+        transition: opacity 250ms ease-in-out
+
+    &__panel
+        position: relative
+        width: 100%
+        max-width: torem(560)
+        max-height: 85dvh
+        padding: torem(24)
+        overflow-y: auto
+        border-radius: 16px
+        background-color: $color-bg-2
+        box-shadow: 0 10px 32px rgba(0, 0, 0, 0.25)
+        opacity: 0
+        transform: translateY(torem(12)) scale(0.98)
+        transition: opacity 250ms ease-in-out, transform 250ms cubic-bezier(.77,0,.18,1)
+
+        &:focus
+            outline: none
+
+    &__close
+        position: absolute
+        top: torem(10)
+        inset-inline-end: torem(10)
+        transition: background-color 200ms ease-in-out
+
+    &__content
+        min-height: torem(40)
+
+    @media (prefers-reduced-motion: reduce)
+        transition: none
+
+        &__backdrop,
+        &__panel
+            transition: none
