@@ -1,41 +1,54 @@
 ---
-// src/components/SlideDeck.astro
-interface Props {
-  slides: { title: string; body: string }[];
-}
-const { slides } = Astro.props;
+import Badge from "@/components/ui/Badge.astro";
+import TableOfContents from "@/components/about/TableOfContents.astro";
+import Layout from "@/layouts/Layout.astro";
+import {
+  aboutIntro,
+  aboutSections,
+  aboutTitle,
+} from "@/data/about";
+
+import "@/styles/pages/about.sass";
+
+const tocItems = aboutSections.map(({ id, title }) => ({ id, title }));
+const toPersianNumber = (value: number) =>
+  String(value).replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
 ---
 
-<main class="slide-deck">
-  {slides.map((slide, i) => (
-    <section class="slide" data-index={i}>
-      <h2>{slide.title}</h2>
-      <p>{slide.body}</p>
-    </section>
-  ))}
-</main>
+<Layout>
+  <article class="about-page" aria-labelledby="about-page__title">
+    <header class="about-page__header">
+      <Badge text="ABOUT US" />
+      <h1 id="about-page__title" class="about-page__title">{aboutTitle}</h1>
+      <p class="about-page__lead">{aboutIntro}</p>
+    </header>
 
-<style>
-  .slide-deck {
-    height: 100dvh;
-    overflow-y: scroll;
-    scroll-snap-type: y mandatory; /* ← the whole trick */
-    scroll-behavior: smooth;
-    overscroll-behavior-y: contain; /* don't chain to page scroll */
-  }
+    <div class="about-page__layout">
+      <TableOfContents items={tocItems} heading="فهرست داستان"/>
 
-  .slide {
-    height: 100dvh;
-    scroll-snap-align: start;
-    scroll-snap-stop: always; /* ← one scroll = one slide */
-    display: grid;
-    place-content: center;
-  }
+      <div class="about-page__story">
+        {
+          aboutSections.map((section, index) => (
+            <section
+              id={section.id}
+              class="about-section"
+              aria-labelledby={`${section.id}-title`}
+            >
+              <div class="about-section__header">
+                <h2 id={`${section.id}-title`} class="about-section__title">
+                  {section.title}
+                </h2>
+              </div>
 
-  /* Respect users who dislike motion */
-  @media (prefers-reduced-motion: reduce) {
-    .slide-deck {
-      scroll-behavior: auto;
-    }
-  }
-</style>
+              <div class="about-section__body">
+                {section.paragraphs.map((paragraph) => (
+                  <p class="about-section__paragraph">{paragraph}</p>
+                ))}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </article>
+</Layout>

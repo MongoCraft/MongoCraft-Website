@@ -1,0 +1,90 @@
+@use 'sass:color'
+
+.toc
+    display: flex
+    flex-direction: column
+    gap: torem(12)
+    width: 100%
+    padding: torem(14)
+    border: 1px solid color.change($color-theme-1, $alpha: 0.16)
+    border-radius: 12px
+    background-color: $color-bg-2
+    box-shadow: 1px 2px 3px 0 rgba(0, 0, 0, 0.12)
+
+    &__heading
+        font-size: $font-size-h3 * 0.85
+        font-weight: 700
+        color: $color-theme-1
+
+    &__list
+        display: flex
+        gap: torem(8)
+        overflow-x: auto
+        padding-bottom: torem(2)
+        list-style: none
+
+    &__item
+        flex: 0 0 auto
+
+    &__link
+        display: flex
+        align-items: center
+        gap: torem(8)
+        padding: torem(7) torem(10)
+        border-inline-start: 3px solid transparent
+        border-radius: 8px
+        color: $color-text
+        font-size: $font-size-small
+        line-height: 1.6
+        text-decoration: none
+        white-space: nowrap
+        transition: background-color 200ms ease-in-out, color 200ms ease-in-out, border-color 200ms ease-in-out
+
+        &:hover
+            background-color: color.change($color-theme-1, $alpha: 0.08)
+            color: $color-theme-1
+
+        &:focus-visible
+            outline: 2px solid $color-theme-1
+            outline-offset: 2px
+
+        &.is-active,
+        &[aria-current='location']
+            border-inline-start-color: $color-theme-1
+            background-color: color.change($color-theme-1, $alpha: 0.12)
+            color: color.adjust($color-theme-1, $lightness: -12%)
+
+    &__number
+        color: $color-theme-2
+        font-size: $font-size-small * 0.9
+        font-variant-numeric: tabular-nums
+
+    &__link.is-active &__number,
+    &__link[aria-current='location'] &__number
+        color: $color-theme-1
+
+    @include media-up($breakpoint-lg)
+        position: sticky
+        top: torem(76)
+        gap: torem(14)
+        padding: torem(18)
+
+        &__list
+            flex-direction: column
+            gap: torem(4)
+            overflow-x: visible
+            padding-bottom: 0
+
+        &__item
+            flex: initial
+
+        &__link
+            width: 100%
+            padding: torem(8) torem(10)
+            font-size: $font-size-small * 1.1
+            white-space: normal
+            line-height: 1.8
+
+    @media (prefers-reduced-motion: reduce)
+        &__link
+            transition: none
