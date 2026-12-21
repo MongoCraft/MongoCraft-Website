@@ -20,10 +20,26 @@
       gap: torem(50)
 
     a
+      display: inline-flex
+      align-items: center
+      gap: torem(6)
+      color: white
       text-decoration: none
+      transition: opacity 200ms ease-in-out
 
       &:visited
         color: white
+
+      &:hover
+        opacity: 0.8
+
+      &:focus-visible
+        outline: 2px solid white
+        outline-offset: 4px
+        border-radius: 4px
+
+      @media (prefers-reduced-motion: reduce)
+        transition: none
 
     @include media-up($breakpoint-md)
       display: block
@@ -60,6 +76,7 @@
     padding: torem(4) torem(8)
     border-radius: 8px
     background-color: $color-theme-1
+    color: white
     text-decoration: none
 
     &:visited

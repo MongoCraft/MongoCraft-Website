@@ -1,6 +1,12 @@
 ---
 import Logo from "../Logo.astro";
 import HeaderClient from "./HeaderClient"
+import FontAwesomeIcon from "../FontAwesomeIcon.astro";
+import { faHouse } from "@fortawesome/free-solid-svg-icons/faHouse";
+import { faGraduationCap } from "@fortawesome/free-solid-svg-icons/faGraduationCap";
+import { faStore } from "@fortawesome/free-solid-svg-icons/faStore";
+import { faScroll } from "@fortawesome/free-solid-svg-icons/faScroll";
+import { faCircleInfo } from "@fortawesome/free-solid-svg-icons/faCircleInfo";
 ---
 
 <header class="header">
@@ -12,19 +18,34 @@ import HeaderClient from "./HeaderClient"
     <nav class="header__navigation">
       <ul>
         <li>
-          <a href="/">خانه</a>
+          <a href="/">
+            <FontAwesomeIcon icon={faHouse} />
+            <span>خانه</span>
+          </a>
         </li>
         <li>
-          <a href="/">آموزشات</a>
+          <a href="/">
+            <FontAwesomeIcon icon={faGraduationCap} />
+            <span>آموزشات</span>
+          </a>
         </li>
         <li>
-          <a href="/">فروشگاه</a>
+          <a href="/">
+            <FontAwesomeIcon icon={faStore} />
+            <span>فروشگاه</span>
+          </a>
         </li>
         <li>
-          <a href="/">قوانین</a>
+          <a href="/">
+            <FontAwesomeIcon icon={faScroll} />
+            <span>قوانین</span>
+          </a>
         </li>
         <li>
-          <a href="/about-us">درباره ما</a>
+          <a href="/about-us">
+            <FontAwesomeIcon icon={faCircleInfo} />
+            <span>درباره ما</span>
+          </a>
         </li>
       </ul>
     </nav>
