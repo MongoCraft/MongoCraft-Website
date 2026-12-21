@@ -5,6 +5,13 @@ import ChangeLogButton from "@/components/home/changelog-btn/ChangeLogButton.ast
 import Footer from "@/components/ui/Footer.astro";
 import BottomBar from "@/components/ui/bottombar/BottomBar.tsx";
 import Popup from "@/components/ui/popup/Popup.tsx";
+import LoadingScreen from "@/components/ui/loading/LoadingScreen.tsx";
+
+interface Props {
+  showLoadingScreen?: boolean;
+}
+
+const { showLoadingScreen = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -19,6 +26,7 @@ import Popup from "@/components/ui/popup/Popup.tsx";
     <meta name="description" content="" />
   </head>
   <body>
+    {showLoadingScreen && <LoadingScreen client:load />}
     <Header />
     <BottomBar client:load />
     <Popup client:load />
