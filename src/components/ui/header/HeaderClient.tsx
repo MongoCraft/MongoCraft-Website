@@ -24,7 +24,7 @@ export default function HeaderClient() {
 
     return (
         <div class="header__actions">
-            <Button variant="secondary" size="rounded">
+            <Button as={"a"} href={"/auth/login"} variant="secondary" size="rounded">
                 <FontAwesomePreact icon={faUser}/>
             </Button>
             <Button variant="secondary" size="rounded">
