@@ -11,8 +11,6 @@ import {
 import "@/styles/pages/about.sass";
 
 const tocItems = aboutSections.map(({ id, title }) => ({ id, title }));
-const toPersianNumber = (value: number) =>
-  String(value).replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
 ---
 
 <Layout>

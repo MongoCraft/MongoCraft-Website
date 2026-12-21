@@ -12,16 +12,22 @@
     box-shadow: 1px 2px 3px 0 rgba(0, 0, 0, 0.12)
 
     &__heading
-        font-size: $font-size-h3 * 0.85
+        font-size: $font-size-h3
         font-weight: 700
         color: $color-theme-1
 
     &__list
         display: flex
+        flex-direction: column
         gap: torem(8)
         overflow-x: auto
         padding-bottom: torem(2)
         list-style: none
+        scrollbar-width: none
+        -ms-overflow-style: none
+
+        &::-webkit-scrollbar
+            display: none
 
     &__item
         flex: 0 0 auto
@@ -70,7 +76,6 @@
         padding: torem(18)
 
         &__list
-            flex-direction: column
             gap: torem(4)
             overflow-x: visible
             padding-bottom: 0

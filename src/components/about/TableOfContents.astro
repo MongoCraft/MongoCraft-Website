@@ -1,117 +1,17 @@
 ---
+import TableOfContentsClient from "./TableOfContentsClient";
+import type { TableOfContentsItem } from "./TableOfContentsClient";
 import "./TableOfContents.sass";
-
-export interface TableOfContentsItem {
-  id: string;
-  title: string;
-}
 
 interface Props {
   items: TableOfContentsItem[];
   heading?: string;
 }
 
-const { items, heading } = Astro.props;
-
-const toPersianNumber = (value: number) =>
-  String(value).replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
+const { items, heading = "فهرست داستان" } = Astro.props;
 ---
 
-<nav class="toc" aria-labelledby="toc-heading" data-toc>
+<nav class="toc" aria-labelledby="toc-heading">
   <h2 id="toc-heading" class="toc__heading">{heading}</h2>
-
-  <ol class="toc__list" data-toc-list>
-    {
-      items.map((item, index) => (
-        <li class="toc__item">
-          <a class="toc__link" href={`#${item.id}`} data-toc-link={item.id}>
-            <span class="toc__title">{item.title}</span>
-          </a>
-        </li>
-      ))
-    }
-  </ol>
+  <TableOfContentsClient items={items} client:load />
 </nav>
-
-<script>
-  const toc = document.querySelector<HTMLElement>("[data-toc]");
-
-  if (toc) {
-    const links = Array.from(
-      toc.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"),
-    );
-    const list = toc.querySelector<HTMLElement>("[data-toc-list]");
-    const sections = links
-      .map((link) => document.getElementById(link.dataset.tocLink ?? ""))
-      .filter((section): section is HTMLElement => section !== null);
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    let activeId = "";
-
-    const setActive = (id: string) => {
-      if (!id || id === activeId) return;
-      activeId = id;
-
-      for (const link of links) {
-        const isActive = link.dataset.tocLink === id;
-        link.classList.toggle("is-active", isActive);
-        if (isActive) {
-          link.setAttribute("aria-current", "location");
-        } else {
-          link.removeAttribute("aria-current");
-        }
-      }
-
-      // On small screens the list scrolls horizontally; keep the active item visible.
-      if (list && list.scrollWidth > list.clientWidth + 1) {
-        const activeLink = links.find((link) => link.dataset.tocLink === id);
-        activeLink?.scrollIntoView({
-          behavior: prefersReducedMotion ? "auto" : "smooth",
-          block: "nearest",
-          inline: "center",
-        });
-      }
-    };
-
-    const updateActive = () => {
-      if (!sections.length) return;
-
-      const offset = 120;
-      let current = sections[0].id;
-
-      for (const section of sections) {
-        if (section.getBoundingClientRect().top <= offset) {
-          current = section.id;
-        } else {
-          break;
-        }
-      }
-
-      const atPageBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 4;
-
-      if (atPageBottom) {
-        current = sections[sections.length - 1].id;
-      }
-
-      setActive(current);
-    };
-
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        updateActive();
-        ticking = false;
-      });
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    updateActive();
-  }
-</script>
