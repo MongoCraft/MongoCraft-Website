@@ -1,0 +1,48 @@
+.bottom-bar
+    position: fixed
+    inset: 0
+    z-index: 20
+    visibility: hidden
+    pointer-events: none
+    transition: visibility 0s linear 250ms
+
+    &.is-open
+        visibility: visible
+        pointer-events: auto
+        transition-delay: 0s
+
+        .bottom-bar__backdrop
+            opacity: 1
+
+        .bottom-bar__panel
+            transform: translateY(0)
+
+    &__backdrop
+        position: absolute
+        inset: 0
+        background-color: rgba(0, 0, 0, 0.45)
+        opacity: 0
+        transition: opacity 250ms ease-in-out
+
+    &__panel
+        position: absolute
+        inset-inline: 0
+        bottom: 0
+        max-height: 70dvh
+        padding: torem(16)
+        overflow-y: auto
+        border-radius: 16px 16px 0 0
+        background-color: $color-bg-2
+        box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.2)
+        transform: translateY(100%)
+        transition: transform 250ms ease-in-out
+
+    &__content
+        min-height: torem(120)
+
+    @media (prefers-reduced-motion: reduce)
+        transition: none
+
+        &__backdrop,
+        &__panel
+            transition: none
