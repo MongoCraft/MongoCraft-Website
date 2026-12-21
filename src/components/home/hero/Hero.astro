@@ -1,12 +1,9 @@
 ---
-import Button from "@/components/ui/Button";
 import "./Hero.sass";
-import FontAwesomeIcon from "@/components/ui/FontAwesomeIcon.astro";
-import { faIdCard } from "@fortawesome/free-solid-svg-icons/faIdCard";
-import { faTelegram } from "@fortawesome/free-brands-svg-icons/faTelegram";
 import Badge from "@/components/ui/Badge.astro";
 import { Image } from "astro:assets";
-import heroImage from "@/assets/hero-image.png"
+import heroImage from "@/assets/hero-image.png";
+import HeroClient from "./HeroClient";
 ---
 
 <section class="section hero" aria-labelledby="hero__header">
@@ -33,21 +30,5 @@ import heroImage from "@/assets/hero-image.png"
     به دست بیار، خودتو ارتقاء بده و داستان مونگو رو کامل کن. همین الان برای ثبت
     نام در نسخه ی ازمایشی ثبت نام کن.
   </p>
-  <div class="hero__cta">
-    <Button id="btn-register">
-      <FontAwesomeIcon icon={faIdCard} />
-      ثبت نام
-    </Button>
-    <Button variant="outline" as="a" href="https://t.me/mongocraft">
-      <FontAwesomeIcon icon={faTelegram} />
-      کانال تلگرام
-    </Button>
-  </div>
+  <HeroClient client:load />
 </section>
-
-<script>
-  const registerBtn = document.getElementById("btn-register");
-  registerBtn?.addEventListener("click", (e) => {
-    alert("ok");
-  });
-</script>
