@@ -9,62 +9,99 @@ interface Props {
   items: TableOfContentsItem[];
 }
 
+const SEP = "\u0001";
+
 export default function TableOfContentsClient({ items }: Props) {
   const [activeId, setActiveId] = useState("");
   const listRef = useRef<HTMLOListElement>(null);
 
-  useEffect(() => {
-    const sections = items
-      .map((item) => document.getElementById(item.id))
-      .filter((section): section is HTMLElement => section !== null);
+  // Cache everything measured from layout. Read once in `measure()`,
+  // compared with cheap arithmetic on scroll.
+  const sectionsRef = useRef<HTMLElement[]>([]);
+  const offsetsRef = useRef<number[]>([]);   // document-relative tops
+  const offsetRef = useRef(0);               // header height + gap
+  const maxScrollRef = useRef(Infinity);
 
-    if (!sections.length) return;
+  // Effect only re-runs when the *set* of ids changes, not on every
+  // parent render that produces a new array reference.
+  const idsKey = items.map((i) => i.id).join(SEP);
+
+  useEffect(() => {
+    const ids = idsKey ? idsKey.split(SEP) : [];
+    const sections = ids
+        .map((id) => document.getElementById(id))
+        .filter((s): s is HTMLElement => s !== null);
+
+    sectionsRef.current = sections;
+    offsetsRef.current = [];
+
+    if (sections.length === 0) return;
+
+    const measure = () => {
+      const header = document.querySelector<HTMLElement>(".header");
+      offsetRef.current = (header?.getBoundingClientRect().height ?? 0) + 32;
+
+      const scrollY = window.scrollY;
+      offsetsRef.current = sections.map(
+          (s) => s.getBoundingClientRect().top + scrollY,
+      );
+      maxScrollRef.current =
+          document.documentElement.scrollHeight - window.innerHeight;
+    };
 
     const updateActive = () => {
-      const header = document.querySelector<HTMLElement>(".header");
-      const headerHeight = header?.getBoundingClientRect().height ?? 0;
-      const offset = headerHeight + 32;
+      const offsets = offsetsRef.current;
+      if (offsets.length === 0) return;
 
-      let current = sections[0].id;
+      const y = window.scrollY + offsetRef.current;
 
-      for (const section of sections) {
-        if (section.getBoundingClientRect().top <= offset) {
-          current = section.id;
-        } else {
-          break;
-        }
+      // Offsets are in document order, so a linear scan is O(N) with
+      // no layout reads. (Binary search is possible but N is tiny.)
+      let idx = 0;
+      for (let i = 0; i < offsets.length; i++) {
+        if (offsets[i] <= y) idx = i;
+        else break;
       }
 
-      const atPageBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 4;
-
-      if (atPageBottom) {
-        current = sections[sections.length - 1].id;
+      if (window.scrollY >= maxScrollRef.current - 4) {
+        idx = offsets.length - 1;
       }
 
-      setActiveId((previous) => (previous === current ? previous : current));
+      const next = sections[idx].id;
+      setActiveId((prev) => (prev === next ? prev : next));
     };
+
+    measure();
+    updateActive();
 
     let frame = 0;
     const onScroll = () => {
       if (frame) return;
       frame = requestAnimationFrame(() => {
-        updateActive();
         frame = 0;
+        updateActive();
       });
     };
 
-    updateActive();
+    const onResize = () => {
+      measure();
+      updateActive();
+    };
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onResize);
+
+    // Re-measure if content height changes (lazy images, web fonts, etc.).
+    const ro = new ResizeObserver(onResize);
+    ro.observe(document.documentElement);
 
     return () => {
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
+      ro.disconnect();
     };
-  }, [items]);
+  }, [idsKey]);
 
   useEffect(() => {
     if (!activeId) return;
@@ -76,47 +113,46 @@ export default function TableOfContentsClient({ items }: Props) {
     if (list.scrollWidth <= list.clientWidth + 1) return;
 
     const activeLink = list.querySelector<HTMLElement>(
-      `[data-toc-link="${activeId}"]`,
+        `[data-toc-link="${CSS.escape(activeId)}"]`,
     );
     if (!activeLink) return;
 
     const listRect = list.getBoundingClientRect();
     const linkRect = activeLink.getBoundingClientRect();
-    const listCenter = listRect.left + listRect.width / 2;
-    const linkCenter = linkRect.left + linkRect.width / 2;
-    const delta = linkCenter - listCenter;
+    const delta =
+        linkRect.left + linkRect.width / 2 -
+        (listRect.left + listRect.width / 2);
 
     if (Math.abs(delta) < 1) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
     ).matches;
 
     list.scrollBy({
       left: delta,
-      behavior: prefersReducedMotion ? "auto" : "smooth",
+      behavior: reducedMotion ? "auto" : "smooth",
     });
   }, [activeId]);
 
   return (
-    <ol class="toc__list" ref={listRef}>
-      {items.map((item, index) => {
-        const isActive = activeId === item.id;
-
-        return (
-          <li key={item.id} class="toc__item">
-            <a
-              class={`toc__link${isActive ? " is-active" : ""}`}
-              href={`#${item.id}`}
-              data-toc-link={item.id}
-              aria-current={isActive ? "location" : undefined}
-              onClick={() => setActiveId(item.id)}
-            >
-              <span class="toc__title">{item.title}</span>
-            </a>
-          </li>
-        );
-      })}
-    </ol>
+      <ol class="toc__list" ref={listRef}>
+        {items.map((item) => {
+          const isActive = activeId === item.id;
+          return (
+              <li key={item.id} class="toc__item">
+                <a
+                    class={`toc__link${isActive ? " is-active" : ""}`}
+                    href={`#${item.id}`}
+                    data-toc-link={item.id}
+                    aria-current={isActive ? "location" : undefined}
+                    onClick={() => setActiveId(item.id)}
+                >
+                  <span class="toc__title">{item.title}</span>
+                </a>
+              </li>
+          );
+        })}
+      </ol>
   );
 }
