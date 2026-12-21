@@ -1,6 +1,7 @@
 ---
 import Badge from "@/components/ui/Badge.astro";
 import TableOfContents from "@/components/about/TableOfContents.astro";
+import CopySectionLink from "@/components/about/CopySectionLink.tsx";
 import Layout from "@/layouts/Layout.astro";
 import {
   aboutIntro,
@@ -36,6 +37,7 @@ const tocItems = aboutSections.map(({ id, title }) => ({ id, title }));
                 <h2 id={`${section.id}-title`} class="about-section__title">
                   {section.title}
                 </h2>
+                <CopySectionLink sectionId={section.id} client:load />
               </div>
 
               <div class="about-section__body">
