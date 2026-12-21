@@ -1,12 +1,19 @@
 ---
-import Input from "@/components/ui/Input"
 import AuthLayout from "@/layouts/AuthLayout.astro"
+import "@/styles/pages/login.sass"
+import { Image } from "astro:assets";
+import LoginClient from "./LoginClient";
 ---
 
 <AuthLayout>
-    <h1>Login</h1>
-    <div>
-
-        <Input client:load placeholder="نمستبمنشتیب" label="adsfsdf"/>
+    <div class="login">
+        <div>
+            <!--<Image/>-->
+        </div>
+        <div>
+            <h1>ورود</h1>
+            <LoginClient/>
+        </div>
     </div>
+
 </AuthLayout>
