@@ -1,11 +1,62 @@
 @use '../abstracts' as *
 
+.auth-container:has(.login)
+  padding: 0
+
 .login
-  display: flex
-  width: 100vw
-  height: 100vh
-  justify-content: center
-  align-items: center
+  display: grid
+  grid-template-columns: minmax(0, 1fr)
+  grid-template-areas: "panel"
+  width: 100%
+  height: 100dvh
+  min-height: torem(560)
+  overflow: hidden
+  background-color: $color-bg-2
+
+  &__media
+    grid-area: media
+    display: none
+
+  &__image
+    display: block
+    // width: 100%
+    // height: 100%
+    border-radius: 12px
+    object-fit: cover
+
+  &__panel
+    grid-area: panel
+    display: flex
+    flex-direction: column
+    justify-content: center
+    padding: torem(28) torem(20)
+    overflow-y: auto
+
+  &__form
+    display: flex
+    flex-direction: column
+    gap: torem(24)
+    width: 100%
+    max-width: torem(380)
+    margin-inline: auto
+
+  &__header
+    display: flex
+    flex-direction: column
+    align-items: center
+    gap: torem(6)
+    text-align: center
+
+  &__title
+    font-size: $font-size-h1
+    font-weight: 800
+    color: $color-theme-1
+
+  &__subtitle
+    color: $color-text
+    font-size: $font-size-small * 1.1
+    line-height: 1.8
+    text-wrap: balance
 
   &__label
     display: flex
@@ -13,17 +64,31 @@
     font-size: $font-size-base * 0.9
     gap: torem(4)
 
-.login-forum
-  width: 100%
-  display: flex
-  align-items: center
-  flex-direction: column
-  flex-wrap: wrap
-  gap: torem(7)
-
-  .button
+  .login-forum
     width: 100%
+    display: flex
+    align-items: center
+    flex-direction: column
+    flex-wrap: wrap
+    gap: torem(7)
 
-  .button-login
-    padding-right: 0
-    justify-content: flex-start
+    .button
+      width: 100%
+
+    .button-login
+      padding-right: 0
+      justify-content: flex-start
+
+  @include media-up($breakpoint-md)
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    grid-template-areas: "media panel"
+
+    &__media
+      display: flex
+      align-items: center
+      justify-content: center
+      border-radius: 0 12px 12px 0
+      background: $color-bg-1
+
+    &__panel
+      padding: torem(40) torem(32)

@@ -1,19 +1,32 @@
 ---
-import AuthLayout from "@/layouts/AuthLayout.astro"
-import "@/styles/pages/login.sass"
+import AuthLayout from "@/layouts/AuthLayout.astro";
+import "@/styles/pages/login.sass";
 import { Image } from "astro:assets";
+import heroImage from "@/assets/mongocraft-logo.png";
 import LoginClient from "./LoginClient";
 ---
 
 <AuthLayout>
-    <div class="login">
-        <div>
-            <!--<Image/>-->
+  <div class="login">
+    <div class="login__panel">
+      <div class="login__form">
+        <div class="login__header">
+          <h1 class="login__title">ورود</h1>
+          <p class="login__subtitle">به حساب مونگو کرفت خود وارد شوید.</p>
         </div>
-        <div>
-            <h1>ورود</h1>
-            <LoginClient/>
-        </div>
+        <LoginClient />
+      </div>
     </div>
 
+    <div class="login__media">
+      <Image
+        src={heroImage}
+        alt="جهان مونگو کرفت"
+        class="login__image"
+        width={heroImage.width}
+        height={heroImage.height}
+        loading="lazy"
+      />
+    </div>
+  </div>
 </AuthLayout>
