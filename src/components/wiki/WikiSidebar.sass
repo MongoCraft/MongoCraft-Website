@@ -5,9 +5,6 @@
   justify-self: start
   margin-block-start: torem(76)
   margin-inline-start: torem(10)
-  cursor: pointer
-  user-select: none
-  transition: background-color 200ms ease-in-out, transform 150ms ease-in-out
 
   &[aria-expanded='true']
     background-color: color.adjust($color-theme-2, $lightness: -6%)
@@ -98,20 +95,6 @@
     display: inline-flex
     align-items: center
     justify-content: center
-    padding: torem(6)
-    border: 0
-    border-radius: 999px
-    background-color: $color-theme-2
-    color: white
-    cursor: pointer
-    transition: background-color 200ms ease-in-out
-
-    &:hover
-      background-color: color.adjust($color-theme-2, $lightness: -6%)
-
-    &:focus-visible
-      outline: 2px solid white
-      outline-offset: 2px
 
   &__heading
     font-size: $font-size-h3

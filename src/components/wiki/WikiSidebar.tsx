@@ -16,6 +16,7 @@ interface Props {
   heading?: string;
 }
 
+// mobile and tablets
 const MOBILE_QUERY = "(max-width: 1023px)";
 
 export default function WikiSidebar({
@@ -37,6 +38,7 @@ export default function WikiSidebar({
   useEffect(() => {
     if (!isOpen || !isSmallScreen) return;
 
+    // closes the sidebar
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setIsOpen(false);
     };
@@ -51,6 +53,7 @@ export default function WikiSidebar({
     };
   }, [isOpen, isSmallScreen]);
 
+  // base
   const sidebar = (
     <aside
       id="wiki-sidebar"
@@ -64,6 +67,8 @@ export default function WikiSidebar({
         {isSmallScreen && (
           <Button
             type="button"
+            variant={"secondary"}
+            size={"rounded"}
             class="wiki-sidebar__close"
             onClick={() => setIsOpen(false)}
             aria-label="بستن فهرست آموزش‌ها"
