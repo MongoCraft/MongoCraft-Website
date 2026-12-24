@@ -93,8 +93,9 @@ export default function WikiSidebar({
   return (
     <>
       <Button
-        type="button"
-        className="button button--secondary button--rounded wiki-sidebar-toggle-button"
+        className="wiki-sidebar-toggle-button"
+        variant={"secondary"}
+        size={"rounded"}
         onClick={() => setIsOpen((open) => !open)}
         aria-label={isOpen ? "بستن فهرست آموزش‌ها" : "نمایش فهرست آموزش‌ها"}
         aria-controls="wiki-sidebar"

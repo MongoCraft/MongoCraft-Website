@@ -71,10 +71,11 @@
     transition: transform 320ms ease
 
   &.is-open
-    pointer-events: auto
+    pointer-events: none
     margin-block: 0
 
     .wiki-sidebar
+      pointer-events: auto
       transform: translateX(0)
 
 .wiki-sidebar
