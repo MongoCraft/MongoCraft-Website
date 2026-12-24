@@ -1,5 +1,26 @@
 ---
-// Auto-generated index page
+import Badge from "@/components/ui/Badge.astro";
+import WikiLayout from "@/layouts/WikiLayout.astro";
+
+const sidebarItems = [
+  { title: "شروع بازی", href: "/wiki/getting-started" },
+  { title: "کلاس‌ها", href: "/wiki/classes" },
+  { title: "ساختمان‌ها", href: "/wiki/buildings" },
+  { title: "اقتصاد و فروشگاه", href: "/wiki/economy" },
+  { title: "جنگ و قبایل", href: "/wiki/wars" },
+  { title: "دستورات", href: "/wiki/commands" },
+];
 ---
 
-<h1>Wiki</h1>
+<WikiLayout sidebarItems={sidebarItems}>
+  <header class="wiki-page__header">
+    <Badge text="WIKI" />
+    <h1 class="wiki-page__title">آموزشات</h1>
+  </header>
+
+  <div class="wiki-page__content">
+    <p class="wiki-page__placeholder">
+      به بخش آموزشات خوش آمدید. از فهرست کناری یک موضوع را انتخاب کنید.
+    </p>
+  </div>
+</WikiLayout>

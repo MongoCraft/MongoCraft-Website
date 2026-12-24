@@ -1,0 +1,24 @@
+---
+import Layout from "./Layout.astro";
+import WikiSidebar from "@/components/wiki/WikiSidebar.tsx";
+import type { WikiSidebarItem } from "@/components/wiki/WikiSidebar.tsx";
+import "@/styles/pages/wiki.sass";
+
+interface Props {
+  sidebarItems: WikiSidebarItem[];
+  heading?: string;
+}
+
+const { sidebarItems, heading } = Astro.props;
+---
+
+<Layout>
+  <div class="wiki-page">
+    <div class="wiki-page__layout">
+      <WikiSidebar items={sidebarItems} heading={heading} client:load />
+      <div class="wiki-page__main">
+        <slot />
+      </div>
+    </div>
+  </div>
+</Layout>

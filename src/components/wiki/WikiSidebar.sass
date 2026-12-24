@@ -1,0 +1,217 @@
+@use 'sass:color'
+
+.wiki-sidebar-toggle-button
+  grid-area: toggle
+  justify-self: start
+  margin-block-start: torem(76)
+  margin-inline-start: torem(10)
+  cursor: pointer
+  user-select: none
+  transition: background-color 200ms ease-in-out, transform 150ms ease-in-out
+
+  &[aria-expanded='true']
+    background-color: color.adjust($color-theme-2, $lightness: -6%)
+
+.wiki-sidebar-collapse
+  grid-area: sidebar
+  display: grid
+  grid-template-rows: 0fr
+  margin-block: 0
+  overflow: hidden
+  border-radius: 12px 0 0 12px
+  background-color: $color-theme-1
+  opacity: 0
+  pointer-events: none
+  transition: grid-template-rows 320ms ease, margin-block 320ms ease, opacity 240ms ease
+
+  &.is-open
+    grid-template-rows: 1fr
+    margin-block: torem(12)
+    opacity: 1
+    pointer-events: auto
+
+.wiki-sidebar-backdrop
+  position: fixed
+  inset: 0
+  z-index: 29
+  background-color: rgba(0, 0, 0, 0.45)
+  opacity: 0
+  pointer-events: none
+  transition: opacity 300ms ease
+
+  &.is-open
+    opacity: 1
+    pointer-events: auto
+
+.wiki-sidebar-collapse.is-portal
+  position: fixed
+  inset: 0
+  z-index: 30
+  display: block
+  grid-template-rows: none
+  margin-block: 0
+  overflow: hidden
+  border-radius: 0
+  background-color: transparent
+  opacity: 1
+  pointer-events: none
+  transition: none
+
+  .wiki-sidebar
+    position: absolute
+    top: 0
+    right: 0
+    bottom: 0
+    width: min(17.5rem, 80vw)
+    height: 100dvh
+    overflow-y: auto
+    border-radius: 12px 0 0 12px
+    box-shadow: -4px 0 18px rgba(0, 0, 0, 0.2)
+    transform: translateX(100%)
+    transition: transform 320ms ease
+
+  &.is-open
+    pointer-events: auto
+    margin-block: 0
+
+    .wiki-sidebar
+      transform: translateX(0)
+
+.wiki-sidebar
+  display: flex
+  flex-direction: column
+  gap: torem(12)
+  width: 100%
+  min-height: 0
+  overflow: hidden
+  padding: torem(14)
+  background-color: $color-theme-1
+
+  &__top
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: torem(8)
+
+  &__close
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    padding: torem(6)
+    border: 0
+    border-radius: 999px
+    background-color: $color-theme-2
+    color: white
+    cursor: pointer
+    transition: background-color 200ms ease-in-out
+
+    &:hover
+      background-color: color.adjust($color-theme-2, $lightness: -6%)
+
+    &:focus-visible
+      outline: 2px solid white
+      outline-offset: 2px
+
+  &__heading
+    font-size: $font-size-h3
+    font-weight: 700
+    color: white
+
+  &__nav
+    width: 100%
+
+  &__list
+    display: flex
+    flex-direction: column
+    gap: torem(6)
+    list-style: none
+    opacity: 0
+    transform: translateX(torem(8))
+    transition: opacity 260ms ease 80ms, transform 260ms ease 80ms
+
+  &__item
+    flex: 0 0 auto
+
+  &__link
+    display: flex
+    align-items: center
+    gap: torem(8)
+    padding: torem(8) torem(10)
+    border-inline-start: 3px solid transparent
+    border-radius: 8px
+    color: white
+    font-size: $font-size-small
+    line-height: 1.6
+    text-decoration: none
+    transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out
+
+    &:visited
+      color: white
+
+    &:hover
+      background-color: rgba(255, 255, 255, 0.14)
+
+    &:focus-visible
+      outline: 2px solid white
+      outline-offset: 2px
+
+    &[aria-current='page']
+      border-inline-start-color: white
+      background-color: rgba(255, 255, 255, 0.18)
+
+.wiki-sidebar-collapse.is-open .wiki-sidebar__list
+  opacity: 1
+  transform: none
+
+@media (prefers-reduced-motion: reduce)
+  .wiki-sidebar-toggle-button,
+  .wiki-sidebar-collapse,
+  .wiki-sidebar-collapse.is-portal,
+  .wiki-sidebar-collapse.is-portal .wiki-sidebar,
+  .wiki-sidebar-backdrop,
+  .wiki-sidebar__list,
+  .wiki-sidebar__link
+    transition: none
+
+@include media-up($breakpoint-lg)
+  .wiki-sidebar-toggle-button
+    display: none
+
+  .wiki-sidebar-collapse
+    position: sticky
+    top: torem(12)
+    z-index: 9
+    display: block
+    grid-template-rows: none
+    height: calc(100dvh - #{torem(24)})
+    margin-block: torem(57.6)
+    opacity: 1
+    pointer-events: auto
+    overflow: hidden
+    transition: none
+
+    &.is-open
+      grid-template-rows: none
+
+  .wiki-sidebar__close
+    display: none
+
+  .wiki-sidebar
+    height: 100%
+    overflow-y: auto
+    gap: torem(14)
+    padding: torem(18)
+
+    &__list
+      gap: torem(4)
+      opacity: 1
+      transform: none
+
+    &__item
+      flex: initial
+
+    &__link
+      width: 100%
+      padding: torem(8) torem(10)
+      font-size: $font-size-small * 1.1
+      line-height: 1.8
