@@ -1,6 +1,5 @@
 import { useEffect } from "preact/hooks";
 import useBottomBar from "@/hooks/useBottomBar.ts";
-import "./BottomBar.sass";
 
 export default function BottomBar() {
   const { isOpen, content, close } = useBottomBar();

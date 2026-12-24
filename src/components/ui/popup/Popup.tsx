@@ -2,7 +2,6 @@ import { useEffect, useRef } from "preact/hooks";
 import usePopup from "@/hooks/usePopup";
 import FontAwesomePreact from "@/components/ui/FontAwesomePreact";
 import { faXmark } from "@fortawesome/free-solid-svg-icons/faXmark";
-import "./Popup.sass";
 import Button from "@/components/ui/Button.tsx";
 
 export default function Popup() {

@@ -1,6 +1,6 @@
 import {useEffect, useState} from "preact/hooks";
 import logo from "@/assets/mongocraft-logo.png";
-import "./LoadingScreen.sass";
+import "@/styles/pages/loading_screen.sass";
 import useLoadingScreen from "@/hooks/useLoadingScreen.ts";
 
 const DISPLAY_DURATION_MS = 2500;
