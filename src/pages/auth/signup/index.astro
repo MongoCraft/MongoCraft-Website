@@ -1,5 +1,43 @@
 ---
-// Auto-generated index page
+import AuthLayout from "@/layouts/AuthLayout.astro";
+import "@/styles/pages/login.sass";
+import { Image } from "astro:assets";
+import heroImage from "@/assets/mongocraft-logo.png";
+import Button from "@/components/ui/Button.tsx";
 ---
 
-<h1>Signup</h1>
+<AuthLayout>
+  <div class="login">
+    <div class="login__panel">
+      <div class="login__form">
+        <div class="login__header">
+          <h1 class="login__title">ثبت‌نام</h1>
+          <p class="login__subtitle">به مونگو کرفت خوش آمدید.</p>
+        </div>
+
+        <div class="signup__notice">
+          <p>
+            ثبت‌نام در سایت از طریق سرور انجام می‌شود. برای ساخت حساب، ابتدا در
+            سرور مونگو کرفت ثبت‌نام کنید و سپس با اطلاعات حساب خود وارد شوید.
+          </p>
+        </div>
+
+        <Button as="a" href="/auth/login" fullWidth>
+          ورود به حساب
+        </Button>
+      </div>
+    </div>
+
+    <div class="login__media">
+      <Image
+        src={heroImage}
+        alt="لوگوی مونگو کرفت"
+        class="login__image"
+        width={heroImage.width}
+        height={heroImage.height}
+        quality={"max"}
+        loading="lazy"
+      />
+    </div>
+  </div>
+</AuthLayout>
