@@ -1,5 +1,25 @@
 @use '../abstracts' as *
 
+:root
+    // Colors
+    --color-bg-0: #{$color-bg-0}
+    --color-bg-1: #{$color-bg-1}
+    --color-bg-2: #{$color-bg-2}
+    --color-primary: #{$color-theme-1}
+    --color-secondary: #{$color-theme-2}
+    --color-accent: #{$color-accent}
+    --color-error: #{$color-error}
+    --color-text: #{$color-text}
+
+    // Typography
+    --font-size-base: #{$font-size-base}
+    --font-size-small: #{$font-size-small}
+    --font-size-supersmall: #{$font-size-supersmall}
+    --font-size-h1: #{$font-size-h1}
+    --font-size-h2: #{$font-size-h2}
+    --font-size-h3: #{$font-size-h3}
+    --line-height-base: #{$line-height-base}
+
 html
     scroll-behavior: smooth
 
@@ -9,17 +29,17 @@ html
     margin: 0
 
 *
-    @include custom-scrollbar($color-theme-1, $color-theme-1)
+    @include custom-scrollbar(var(--color-primary), var(--color-primary))
 
 ::selection
     color: white
     text-shadow: none
-    background: $color-theme-1
+    background: var(--color-primary)
 
 ::-moz-selection
     color: white
     text-shadow: none
-    background: $color-theme-1
+    background: var(--color-primary)
 
 body
     direction: rtl

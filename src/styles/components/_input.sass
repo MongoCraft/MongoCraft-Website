@@ -20,7 +20,7 @@
     display: block
     width: 100%
     padding: torem(11) torem(14)
-    border: 2px solid $color-theme-1
+    border: 2px solid var(--color-primary)
     border-radius: 4px
     background-color: #fff
     color: $color-text
@@ -32,10 +32,10 @@
         color: rgba(0, 0, 0, 0.4)
 
     &:hover:not(:disabled):not([aria-invalid='true'])
-        border-color: $color-theme-1
+        border-color: var(--color-primary)
 
     &:focus-visible
-        border-color: $color-theme-1
+        border-color: var(--color-primary)
         outline: none
         box-shadow: 0 0 0 3px rgba($color-theme-1, 0.15)
 

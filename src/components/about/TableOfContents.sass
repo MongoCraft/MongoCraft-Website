@@ -13,7 +13,7 @@
     &__heading
         font-size: $font-size-h3
         font-weight: 700
-        color: $color-theme-1
+        color: var(--color-primary)
 
     &__list
         display: flex
@@ -47,26 +47,26 @@
 
         &:hover
             background-color: color.change($color-theme-1, $alpha: 0.08)
-            color: $color-theme-1
+            color: var(--color-primary)
 
         &:focus-visible
-            outline: 2px solid $color-theme-1
+            outline: 2px solid var(--color-primary)
             outline-offset: 2px
 
         &.is-active,
         &[aria-current='location']
-            border-inline-start-color: $color-theme-1
+            border-inline-start-color: var(--color-primary)
             background-color: color.change($color-theme-1, $alpha: 0.12)
             color: color.adjust($color-theme-1, $lightness: -12%)
 
     &__number
-        color: $color-theme-2
+        color: var(--color-secondary)
         font-size: $font-size-small * 0.9
         font-variant-numeric: tabular-nums
 
     &__link.is-active &__number,
     &__link[aria-current='location'] &__number
-        color: $color-theme-1
+        color: var(--color-primary)
 
     @include media-up($breakpoint-lg)
         position: sticky

@@ -29,7 +29,7 @@
 
     &__date
         font-size: $font-size-small
-        color: $color-theme-2
+        color: var(--color-secondary)
 
     &__title
         font-weight: 800
@@ -55,7 +55,7 @@
     &__section-title
         font-size: $font-size-h3
         font-weight: 700
-        color: $color-theme-1
+        color: var(--color-primary)
 
     &__list
         display: flex
@@ -65,7 +65,7 @@
         line-height: 1.9
 
         li::marker
-            color: $color-theme-1
+            color: var(--color-primary)
 
     @include media-up($breakpoint-md)
         gap: torem(36)
